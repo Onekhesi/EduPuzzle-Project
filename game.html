@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"><title>Bermain - EduPuzzle</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body onload="initGame()">
+    <header>
+        <div class="logo">EDUPUZZLE 🌿</div>
+        <div class="user-badge" id="user-badge"></div>
+    </header>
+
+    <div class="main-wrapper" style="text-align:center;">
+        <h2 id="game-title" style="margin:20px 0; color:var(--primary);"></h2>
+
+        <div id="stage-pretest" class="stage-container">
+            <button class="btn btn-home" onclick="window.location.href='index.html'">🏠 Kembali ke Beranda</button>
+            <h3>Tahap 1: Uji Awal (Pre-Test)</h3>
+            <p>Jawab pertanyaan ini sesuai pengetahuanmu saat ini ya!</p>
+            <div id="quiz-pre" style="margin-top:20px;"></div>
+            <button class="btn" onclick="submitPre()" style="margin-top:20px;">Kirim & Lanjut Puzzle ➡️</button>
+        </div>
+
+        <div id="stage-puzzle" class="stage-container">
+            <button class="btn btn-home" onclick="window.location.href='index.html'">🏠 Kembali ke Beranda</button>
+            <h3>Tahap 2: Susun Gambar</h3>
+            <p>Geser potongan gambar sampai menjadi utuh!</p>
+            <div id="puzzle-area"></div>
+        </div>
+
+        <div id="stage-materi" class="stage-container">
+            <button class="btn btn-home" onclick="window.location.href='index.html'">🏠 Kembali ke Beranda</button>
+            <h3>Tahap 3: Penjelasan Materi 📚</h3>
+            <p style="margin-bottom:20px;">Hebat! Sekarang baca penjelasan ini baik-baik ya.</p>
+            <div id="materi-list"></div>
+            <button class="btn" onclick="renderQuiz('quiz-post','post'); goToStage('stage-posttest');">Siap Post-Test! 🚀</button>
+        </div>
+
+        <div id="stage-posttest" class="stage-container">
+            <button class="btn btn-home" onclick="window.location.href='index.html'">🏠 Kembali ke Beranda</button>
+            <h3>Tahap 4: Uji Akhir (Post-Test)</h3>
+            <p>Buktikan pemahamanmu setelah membaca materi!</p>
+            <div id="quiz-post" style="margin-top:20px;"></div>
+            <button class="btn" onclick="submitPost()" style="margin-top:20px;">Lihat Hasil Akhir 🏁</button>
+        </div>
+
+        <div id="stage-result" class="stage-container">
+            <h3>🏆 Hasil Belajarmu</h3>
+            <div id="res-content"></div>
+            <button class="btn" onclick="window.location.href='progress.html'" style="margin-top:20px;">Lihat di Raport</button>
+            <br><br>
+            <button class="btn btn-home" style="position:static;" onclick="window.location.href='index.html'">Ke Halaman Utama</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

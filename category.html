@@ -1,0 +1,42 @@
+<main class="main-wrapper">
+    <h1 style="text-align:center; color:var(--primary); margin: 30px 0;">Pilih Petualangan Belajarmu</h1>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+        
+        <div class="card-box">
+            <img src="https://img.freepik.com/free-vector/optics-physics-diagram_1308-125676.jpg" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
+            <h3 style="color:var(--primary);">Bab 1: Cahaya</h3>
+            <p style="font-size:0.9rem; margin:10px 0; color:#666;">Pelajari bagaimana cahaya merambat dan memantul.</p>
+            <button class="btn" onclick="localStorage.setItem('selectedBab', 'bab1'); window.location.href='game.html'" style="width:100%;">Mulai Belajar</button>
+        </div>
+
+        <div class="card-box">
+            <img src="https://img.freepik.com/free-vector/landscape-with-food-chain-diagram_1308-41485.jpg" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
+            <h3 style="color:var(--primary);">Bab 2: Ekosistem</h3>
+            <p style="font-size:0.9rem; margin:10px 0; color:#666;">Rahasia rantai makanan di alam liar.</p>
+            <button class="btn" onclick="localStorage.setItem('selectedBab', 'bab2'); window.location.href='game.html'" style="width:100%;">Mulai Belajar</button>
+        </div>
+
+        <div class="card-box">
+            <img src="https://img.freepik.com/free-vector/magnetic-field-diagram-physics_1308-125027.jpg" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
+            <h3 style="color:var(--primary);">Bab 3: Magnet & Listrik</h3>
+            <p style="font-size:0.9rem; margin:10px 0; color:#666;">Kekuatan magnet dan aliran energi listrik.</p>
+            <button class="btn" onclick="localStorage.setItem('selectedBab', 'bab3'); window.location.href='game.html'" style="width:100%;">Mulai Belajar</button>
+        </div>
+
+        <div class="card-box">
+            <img src="https://img.freepik.com/free-vector/structure-earth-isolated-white_1308-54215.jpg" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
+            <h3 style="color:var(--primary);">Bab 4: Bumi Kita</h3>
+            <p style="font-size:0.9rem; margin:10px 0; color:#666;">Mengenal lapisan bumi dan siklus air.</p>
+            <button class="btn" onclick="localStorage.setItem('selectedBab', 'bab4'); window.location.href='game.html'" style="width:100%;">Mulai Belajar</button>
+        </div>
+
+        <div class="card-box">
+            <img src="https://img.freepik.com/free-vector/human-digestive-system-diagram_1308-90342.jpg" style="width:100%; height:160px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
+            <h3 style="color:var(--primary);">Bab 5: Tubuh Manusia</h3>
+            <p style="font-size:0.9rem; margin:10px 0; color:#666;">Bagaimana kita bernapas dan mengolah makanan.</p>
+            <button class="btn" onclick="localStorage.setItem('selectedBab', 'bab5'); window.location.href='game.html'" style="width:100%;">Mulai Belajar</button>
+        </div>
+
+    </div>
+</main>

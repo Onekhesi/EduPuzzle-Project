@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8"><title>Raport - EduPuzzle</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">EDUPUZZLE 🌿</div>
+        <div class="nav-menu">
+            <a href="index.html">Beranda</a>
+            <a href="category.html">Mulai Main</a>
+            <a href="progress.html" class="active">Raport</a>
+        </div>
+        <div class="user-badge" id="user-badge"></div>
+    </header>
+
+    <div class="main-wrapper">
+        <div class="card-box">
+            <h2 style="color:var(--primary); text-align:center;">📊 Riwayat Belajarmu</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Bab Materi</th>
+                        <th>Nilai Awal</th>
+                        <th>Nilai Akhir</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

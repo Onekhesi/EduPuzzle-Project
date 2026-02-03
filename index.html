@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPuzzle Kelas 5 SD</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header id="main-nav" style="display:none;">
+        <div class="logo">🧩 EduPuzzle</div>
+        <nav class="nav-menu">
+            <a href="#" onclick="showPage('home-page')">Beranda</a>
+            <a href="#" onclick="showPage('chapter-page')">Pilih Bab</a>
+            <a href="#" onclick="showPage('report-page')">Raport</a>
+            <a href="#" onclick="logout()">Ganti Profil</a>
+        </nav>
+        <div class="user-badge" id="user-badge">
+            </div>
+    </header>
+
+    <div class="main-wrapper">
+
+        <section id="profile-page">
+            <div class="hero-container" style="text-align:center;">
+                <h1>Selamat Datang di EduPuzzle! 👋</h1>
+                <p>Belajar sambil bermain puzzle seru untuk kelas 5 SD.</p>
+                <br>
+                
+                <div id="profile-list-area">
+                    <h3>Siapa yang mau main?</h3>
+                    <div id="saved-profiles" class="profile-grid"></div>
+                    <br>
+                    <button class="btn" onclick="showCreateProfile()">➕ Buat Profil Baru</button>
+                </div>
+
+                <div id="create-profile-form" style="display:none; margin-top:30px; border-top: 2px dashed #ccc; padding-top:20px;">
+                    <h3>Buat Profil Baru</h3>
+                    <div class="form-group">
+                        <label>Nama Lengkap:</label>
+                        <input type="text" id="new-name" placeholder="Contoh: Budi Santoso">
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Sekolah:</label>
+                        <input type="text" id="new-school" placeholder="Contoh: SD Negeri 1">
+                    </div>
+                    <div class="form-group">
+                        <label>Gender:</label>
+                        <select id="new-gender">
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Avatar:</label>
+                        <div class="avatar-selection">
+                            <img src="avatar1.PNG" class="avatar-opt" onclick="selectAvatar('avatar1.PNG', this)">
+                            <img src="avatar2.PNG" class="avatar-opt" onclick="selectAvatar('avatar2.PNG', this)">
+                            <img src="avatar3.PNG" class="avatar-opt" onclick="selectAvatar('avatar3.PNG', this)">
+                            <img src="avatar4.PNG" class="avatar-opt" onclick="selectAvatar('avatar4.PNG', this)">
+                        </div>
+                        <input type="hidden" id="selected-avatar-val">
+                    </div>
+                    <br>
+                    <button class="btn" onclick="saveProfile()">Simpan & Main! 🚀</button>
+                    <button class="btn btn-home" onclick="cancelCreateProfile()">Batal ❌</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="home-page" style="display:none;">
+            <div class="hero-container">
+                <div class="info-frame">
+                    <h2>🎮 Tentang Game EduPuzzle</h2>
+                    <p>Hai teman-teman! EduPuzzle adalah game seru untuk menguji pengetahuanmu tentang IPAS.</p>
+                    <p><strong>Tujuannya:</strong> Kamu akan mengerjakan soal Pre-test, lalu menyusun Puzzle bergambar. Setelah puzzle jadi, kamu akan mendapat ilmu baru untuk menjawab Post-test!</p>
+                    <p>Ayo kumpulkan nilai terbaikmu di setiap Bab! 🌟</p>
+                </div>
+                <br>
+                <center>
+                    <button class="btn" onclick="showPage('chapter-page')">Mulai Petualangan! 🚀</button>
+                </center>
+            </div>
+        </section>
+
+        <section id="chapter-page" style="display:none;">
+            <h2 style="text-align:center; margin-bottom:20px;">📚 Pilih Bab Belajarmu</h2>
+            <div class="chapter-grid">
+                </div>
+        </section>
+
+        <section id="game-page" style="display:none;">
+            
+            <div id="stage-pretest" class="stage-container">
+                <button class="btn-back" onclick="showPage('chapter-page')">⬅ Kembali</button>
+                <h3>Tahap 1: Pre-Test (Tes Awal) 📝</h3>
+                <p>Jawab pertanyaan ini setahumu ya!</p>
+                <div id="quiz-pre" style="margin-top:20px;"></div>
+                <button class="btn" onclick="submitPreTest()" style="margin-top:20px;">Kirim Jawaban & Lanjut Puzzle 🧩</button>
+            </div>
+
+            <div id="stage-puzzle" class="stage-container">
+                <h3>Tahap 2: Susun Puzzle! 🧩</h3>
+                <p>Klik satu potongan, lalu klik potongan lain untuk menukarnya sampai gambar menjadi benar!</p>
+                <div id="puzzle-area"></div>
+                <p id="puzzle-status" style="font-weight:bold; color:red;">Belum Selesai...</p>
+            </div>
+
+            <div id="stage-materi" class="stage-container">
+                <h3>Tahap 3: Penjelasan Materi 📚</h3>
+                <div class="info-frame" style="background: #fff8e1; border-color: #F1C40F;">
+                    <p>Hebat! Puzzle berhasil disusun. Sekarang baca penjelasan ini baik-baik untuk persiapan Post-Test!</p>
+                </div>
+                <div id="materi-list" style="margin-top:20px;"></div>
+                <br>
+                <button class="btn" onclick="goToPostTest()">Siap Post-Test! 🚀</button>
+            </div>
+
+            <div id="stage-posttest" class="stage-container">
+                <h3>Tahap 4: Uji Akhir (Post-Test) 🏁</h3>
+                <p>Buktikan pemahamanmu setelah membaca materi!</p>
+                <div id="quiz-post" style="margin-top:20px;"></div>
+                <button class="btn" onclick="submitPostTest()" style="margin-top:20px;">Lihat Hasil Akhir 🏆</button>
+            </div>
+
+            <div id="stage-result" class="stage-container">
+                <h3>🎉 Hasil Belajarmu 🎉</h3>
+                <div id="res-content" class="result-box"></div>
+                <br>
+                <button class="btn" onclick="showPage('report-page')">Lihat di Raport 📜</button>
+                <button class="btn" onclick="showPage('chapter-page')">Lanjut Bab Lain ➡</button>
+            </div>
+
+        </section>
+
+        <section id="report-page" style="display:none;">
+            <div class="hero-container">
+                <h2>📜 Raport Saya</h2>
+                <div id="report-content"></div>
+                <br>
+                <button class="btn btn-home" onclick="showPage('home-page')">🏠 Kembali ke Beranda</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
